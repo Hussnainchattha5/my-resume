@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hussnain Ahmed Chattha | Personal Resume</title>
+    <!-- Tailwind CSS CDN for clean utility styling alongside custom styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #ffffff;
+            padding: 45px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .student-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 7px 20px;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            text-align: justify;
+        }
+
+        /* Education Blocks */
+        .item-block {
+            margin-bottom: 20px;
+            padding-left: 16px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .item-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .item-date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .item-sub {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: #eff6ff;
+            color: var(--primary-color);
+            border: 1px solid #bfdbfe;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.93rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            background: #f8fafc;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .project-card h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .project-tech {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            background: #e0e7ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 0.93rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Footer */
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 35px 40px;
+        }
+
+        footer h2 {
+            color: #ffffff;
+            border-bottom-color: #334155;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            color: #93c5fd;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+            header, main, footer {
+                padding: 25px 20px;
+            }
+            header h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- TOP SECTION: Name, Student ID & Section -->
+        <header>
+            <h1>Hussnain Ahmed Chattha</h1>
+            <p class="subtitle">Bachelor of Science in Computer Science (BSCS)</p>
+            <div class="student-badge">
+                Student ID: F20242661197 &nbsp;|&nbsp; Section: V1 &nbsp;|&nbsp; UMT Lahore
+            </div>
+        </header>
+
+        <main>
+            <!-- INTRODUCTION SECTION -->
+            <section id="about">
+                <h2>About Me</h2>
+                <p class="about-text">
+                    Motivated and detail-oriented Computer Science undergraduate at the University of Management and Technology (UMT) with a strong passion for Web Development and Cloud Computing. Experienced in designing responsive web portals, database management, and deploying scalable web applications on cloud infrastructure such as AWS EC2 and GitHub Pages. Eager to leverage technical problem-solving skills to build impactful digital solutions.
+                </p>
+            </section>
+
+            <!-- EDUCATION SECTION -->
+            <section id="education">
+                <h2>Education</h2>
+                
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Bachelor of Science in Computer Science (BSCS)</span>
+                        <span class="item-date">2024 – Present</span>
+                    </div>
+                    <div class="item-sub">University of Management and Technology (UMT), Lahore</div>
+                    <p class="item-desc">Relevant Coursework: Cloud Computing, Operating Systems, Database Systems, Object-Oriented Programming, Web Technologies.</p>
+                </div>
+
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Intermediate (FSc / ICS)</span>
+                        <span class="item-date">Completed</span>
+                    </div>
+                    <div class="item-sub">Punjab Group of Colleges, Alipur Chattha</div>
+                    <p class="item-desc">Completed higher secondary education with a strong foundation in mathematics and computer science fundamentals.</p>
+                </div>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">AWS EC2 &amp; Apache2</span>
+                    <span class="skill-tag">Git &amp; GitHub Pages</span>
+                    <span class="skill-tag">Linux Basics</span>
+                    <span class="skill-tag">Responsive Web Design</span>
+                </div>
+            </section>
+
+            <!-- PROJECTS SECTION -->
+            <section id="projects">
+                <h2>Projects</h2>
+                <div class="projects-grid">
+                    
+                    <div class="project-card">
+                        <h3>OGSPK — School Portal Website</h3>
+                        <span class="project-tech">HTML • CSS • MySQL</span>
+                        <p>
+                            Developed a complete web-based school management portal to streamline student information, academic announcements, attendance tracking, and administrative records with a user-friendly interface.
+                        </p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Namaz Companion App</h3>
+                        <span class="project-tech">Application Development • UI/UX</span>
+                        <p>
+                            Designed and built a daily prayer tracking application featuring accurate Namaz timings, clean navigation, and essential daily Islamic reminders for users.
+                        </p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Cloud-Hosted Personal Portfolio</h3>
+                        <span class="project-tech">HTML • CSS • AWS EC2 • GitHub</span>
+                        <p>
+                            Configured an Apache2 web server on an Amazon EC2 Linux instance and set up automated static deployment via GitHub Pages for high-availability hosting.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM SECTION: Contact Details -->
+        <footer>
+            <h2>Contact Details</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <strong>University Email</strong>
+                    <a href="mailto:f20242661197@umt.edu.pk">f20242661197@umt.edu.pk</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Phone Number</strong>
+                    <span>+92 300 4128954</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    <span>Lahore / Alipur Chattha, Pakistan</span>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Hussnain Ahmed Chattha (F20242661197) — Cloud Computing Sec-V1 Assignment 02
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
